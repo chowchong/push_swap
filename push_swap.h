@@ -6,26 +6,17 @@
 
 typedef	struct s_stack
 {
-	int	*value;
+	int	*values;
 	int	size;
 }	t_stack;
 
-typedef	struct s_array
-{
-	t_stack		a;
-	t_stack		b;
-	int			count[OP_COUNT];
-	int			bench;
-	t_method	method;
-}	t_array
-
-typedef	enum	e_method
+typedef enum e_method
 {
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
 	ADAPTIVE
-}	t_method;
+} t_method;
 
 typedef enum e_operation
 {
@@ -41,5 +32,13 @@ typedef enum e_operation
 	RRB,
 	RRR,
 	OP_COUNT	
-}	t_operation
+}	t_operation;
 
+typedef	struct s_array
+{
+	t_stack		a;
+	t_stack		b;
+	int			count[OP_COUNT];
+	int			bench;
+	t_method	method;
+}	t_array;

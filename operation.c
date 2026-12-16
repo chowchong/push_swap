@@ -11,5 +11,10 @@ static void	swap(t_stack *stack)
 
 static void push(t_stack *from, t_stack *to)
 {
+	to->values[size - 1] = from->values[0];
+}
+
+static void rotate(t_stack *stack)
+{
 	
 }
