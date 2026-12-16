@@ -6,7 +6,7 @@
 
 typedef	struct s_stack
 {
-	int	*stack;
+	int	*value;
 	int	size;
 }	t_stack;
 
