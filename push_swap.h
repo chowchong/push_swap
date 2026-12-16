@@ -44,6 +44,12 @@ typedef	struct s_ps
 	t_method	method;
 }	t_ps;
 
+void	apply_op(t_ps *ps, t_op op);
+int		is_sorted(t_stack *stack);
+
+
+
+
 
 
 #endif

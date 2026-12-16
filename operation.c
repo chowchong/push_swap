@@ -78,7 +78,7 @@ void	apply_op(t_ps *ps, t_op op)
 	if (op == PA)
 		push (&ps->b, &ps->a);
 	if (op == PB)
-		push (&ps->a, &ps->b)
+		push (&ps->a, &ps->b);
 	if (op == RA || op == RR)
 		rotate (&ps->a);
 	if (op == RB || op == RR)
