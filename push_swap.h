@@ -1,8 +1,8 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-#include <stdlib.h>
-#include <unistd.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef	struct s_stack
 {
@@ -12,13 +12,14 @@ typedef	struct s_stack
 
 typedef enum e_method
 {
+	NONE,
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
 	ADAPTIVE
-} t_method;
+}	t_method;
 
-typedef enum e_operation
+typedef enum e_op
 {
 	SA,
 	SB,
@@ -31,14 +32,18 @@ typedef enum e_operation
 	RRA,
 	RRB,
 	RRR,
-	OP_COUNT	
-}	t_operation;
+	OP_COUNT
+}	t_op;
 
-typedef	struct s_array
+typedef	struct s_ps
 {
 	t_stack		a;
 	t_stack		b;
 	int			count[OP_COUNT];
 	int			bench;
 	t_method	method;
-}	t_array;
+}	t_ps;
+
+
+
+#endif

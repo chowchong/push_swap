@@ -31,10 +31,9 @@ static t_method select_algo(double disorder)
 {
 	if (disorder < 0.2)
 		return (SIMPLE);
-	else if (disorder >= 0.2 && disorder < 0.5)
+	else if (disorder < 0.5)
 		return (MEDIUM);
-	else
-		return (COMPLEX);
+	return (COMPLEX);
 }
 
 int	main(int argc, char **argv)
