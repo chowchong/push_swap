@@ -38,5 +38,7 @@ static t_method select_algo(double disorder)
 
 int	main(int argc, char **argv)
 {
-	
+	t_ps	ps;
+	t_method	used;
+	t_method	pick
 }

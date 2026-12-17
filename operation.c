@@ -71,6 +71,8 @@ static void	reverse_rotate(t_stack *stack)
 
 void	apply_op(t_ps *ps, t_op op)
 {
+	if (op < SA || op >= OP_COUNT)
+		return ;
 	if (op == SA || op == SS)
 		swap(&ps->a);
 	if (op == SB || op == SS)
@@ -87,4 +89,5 @@ void	apply_op(t_ps *ps, t_op op)
 		reverse_rotate(&ps->a);
 	if (op == RRB || op == RRR)
 		reverse_rotate(&ps->b);
+	ps->count[op]++;
 }
