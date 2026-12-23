@@ -1,23 +1,5 @@
 #include "push_swap.h"
 
-void	error(t_ps *ps)
-{
-	free(ps->a.values);
-	free(ps->b.values);
-	ft_putstr(2, "Error\n");
-	exit(1);
-}
-
-void	ft_putstr(int fd, const char *text)
-{
-	int len;
-
-	len = 0;
-	while (text[len])
-		len++;
-	write(fd, text, len);
-}
-
 static int read_nbr(char **text, int *error)
 {
 	long	nbr;
@@ -43,30 +25,88 @@ static int read_nbr(char **text, int *error)
 	return (nbr * sign);
 }
 
+static int	has_dup(int *number, int size, int val)
+{
+	int	i;
+
+	i = 0;
+	while (i < size)
+	{
+		if (number[i] == val)
+			return (1);
+		i++;
+	}
+	return (0);
+}
 static int	read_arg(t_ps *ps, char *text, int *number)
 {
 	int	found;
 	int	error;
-	int	i;
+	int	val;
 
 	found = 0;
 	error = 0;
-	i = 0;
 	while (*text && !error)
 	{
 		if (*text == ' ')
 		{
 			text++;
-			continue;
+			continue ;
 		}
-		numbers[ps->a.size] = read_nbr(&text, &error);
-		while (i < ps->a.size)
-		{
-			error |= (numbers[i] == numbers[ps->a.size]);
-			i++;
-		}
+		val = read_nbr(&text, &error);
+		if (error || has_dup(number, ps->a.size, val))
+			return (0);
+		number[ps->a.size] = val;
 		ps->a.size++;
 		found = 1;
 	}
-	return (found && !error);
+	return (found);
+}
+
+static int	read_all(t_ps *ps, int argc, char **argv, int *number)
+{
+	int	i;
+	int	flag;
+
+	i = 1;
+	while (i < argc)
+	{
+		flag = read_option(ps, argv[i]);
+		if (flag == -1)
+			return (0);
+		if (flag == 0 && !read_arg(ps, argv[i], number))
+			return (0);
+		i++;
+	}
+	to_ranks(ps, number);
+	return (1);
+}
+
+void	parse(t_ps *ps, int argc, char **argv)
+{
+	int	*number;
+	int	capacity;
+	int	i;
+	int	j;
+	int	ok;
+
+	*ps = (t_ps){0};
+	capacity = 1;
+	i = 1;
+	while (i < argc)
+	{
+		j = 0;
+		while (argv[i][j])
+			j++;
+		capacity += j;
+		i++;
+	}
+	number = malloc(capacity * sizeof(int));
+	ps->a.values = malloc(capacity * sizeof(int));
+	ps->b.values = malloc(capacity * sizeof(int));
+	ok = (number && ps->a.values && ps->b.values);
+	ok = (ok && read_all(ps, argc, argv, number));
+	free(number);
+	if (!ok)
+		error(ps);
 }

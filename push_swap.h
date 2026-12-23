@@ -48,9 +48,9 @@ void	apply_op(t_ps *ps, t_op op);
 int		is_sorted(t_stack *stack);
 void	error(t_ps *ps);
 void	ft_putstr(int fd, const char *text);
-
-
-
-
+int		same_text(const char *first, const char *second);
+int		read_option(t_ps *ps, char *text);
+void	to_ranks(t_ps *ps, int *number);
+void	parse(t_ps *ps, int ac, char **av);
 
 #endif
