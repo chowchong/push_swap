@@ -5,7 +5,7 @@
 # include <unistd.h>
 # include <limits.h>
 
-typedef	struct s_stack
+typedef struct s_stack
 {
 	int	*values;
 	int	size;
@@ -36,7 +36,7 @@ typedef enum e_op
 	OP_COUNT
 }	t_op;
 
-typedef	struct s_ps
+typedef struct s_ps
 {
 	t_stack		a;
 	t_stack		b;
