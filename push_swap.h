@@ -58,6 +58,5 @@ void	move_to_top(t_ps *ps, t_stack *stack, int value);
 void	sort_simple(t_ps *ps);
 void	sort_medium(t_ps *ps);
 void	sort_complex(t_ps *ps);
-void	sort_adaptive(t_ps *ps);
 
 #endif

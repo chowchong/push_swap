@@ -7,12 +7,11 @@ SRCS	= operation.c\
 			push_swap_parse.c\
 			push_swap_utils.c\
 			push_swap.c\
-			push_swap.h\
 			sort_simple.c\
 			sort_medium.c\
 			sort_complex.c
 
-OBJS	= $(SRCS:.c = .o)
+OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)
 
@@ -25,11 +24,11 @@ $(NAME): $(OBJS)
 clean:
 	rm -f $(OBJS)
 
-fclean:
-	clean
+fclean:	clean
+	rm -f $(NAME)
 
-re:
-	fclean all
+re: fclean all
+	
 
 .PHONY:
 	all clean fclean re
