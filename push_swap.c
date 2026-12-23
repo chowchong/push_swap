@@ -49,9 +49,9 @@ int	main(int argc, char **argv)
 	if (used == SIMPLE)
 		sort_simple(&ps);
 	if (used == MEDIUM)
-		sort_simple(&ps);
+		sort_medium(&ps);
 	if (used == COMPLEX)
-		sort_simple(&ps);
+		sort_complex(&ps);
 	free(ps.a.values);
 	free(ps.b.values);
 	return (0);

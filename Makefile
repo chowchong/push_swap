@@ -1,7 +1,16 @@
 NAME	= push_swap
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-SRCS	=
+SRCS	= operation.c\
+			push_swap_option.c\
+			push_swap_output.c\
+			push_swap_parse.c\
+			push_swap_utils.c\
+			push_swap.c\
+			push_swap.h\
+			sort_simple.c\
+			sort_medium.c\
+			sort_complex.c
 
 OBJS	= $(SRCS:.c = .o)
 
@@ -13,10 +22,14 @@ $(NAME): $(OBJS)
 %.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
-clean
+clean:
+	rm -f $(OBJS)
 
-fclean: clean
+fclean:
+	clean
 
-re: fclean all
+re:
+	fclean all
 
-.PHONY: all clean fclean re
+.PHONY:
+	all clean fclean re
