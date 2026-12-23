@@ -29,7 +29,7 @@ int	same_text(const char *first, const char *second)
 	i = 0;
 	while (first[i] && first[i] == second[i])
 		i++;
-	return first[i] == second[i]);
+	return (first[i] == second[i]);
 }
 
 void	to_ranks(t_ps *ps, int *number)

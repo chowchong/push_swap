@@ -9,11 +9,11 @@ static int read_nbr(char **text, int *error)
 	sign = 1;
 	if(**text == '-' || **text == '+')
 	{
-			if(**text == '-');
+			if(**text == '-')
 				sign = -1;
 			(*text)++;
 	}
-	*error = (**text < '0' || **text == '9');
+	*error = (**text < '0' || **text > '9');
 	while (!*error && **text >= '0' && **text <= '9')
 	{
 		nbr = nbr * 10 + **text - '0';
