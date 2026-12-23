@@ -15,4 +15,19 @@ void	do_op(t_ps *ps, t_op op)
 	ft_putstr(1, "\n");
 }
 
-move_to_top
+void	move_to_top(t_ps *ps, t_stack *stack, int value)
+{
+	int		i;
+	t_op	op;
+
+	i = 0;
+	while (stack->values[i] != value)
+		i++;
+	op = RA;
+	if (i > (stack->size / 2))
+		op = RRA;
+	if (stack == &ps->b)
+		op++;
+	while (stack->values[0] != value)
+		do_op(ps, op);
+}

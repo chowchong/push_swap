@@ -53,5 +53,7 @@ int		same_text(const char *first, const char *second);
 int		read_option(t_ps *ps, char *text);
 void	to_ranks(t_ps *ps, int *number);
 void	parse(t_ps *ps, int ac, char **av);
+void	do_op(t_ps *ps, t_op op);
+void	move_to_top(t_ps *ps, t_stack *stack, int value);
 
 #endif

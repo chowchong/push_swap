@@ -2,10 +2,10 @@
 
 static double disorder(t_stack *a)
 {
-	long    bad;
-	long    total;
-	int     i;
-	int     j;
+	long	bad;
+	long	total;
+	int		i;
+	int		j;
 
 	bad = 0;
 	i = 0;
