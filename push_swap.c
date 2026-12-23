@@ -38,7 +38,22 @@ static t_method select_algo(double disorder)
 
 int	main(int argc, char **argv)
 {
-	t_ps	ps;
+	t_ps		ps;
 	t_method	used;
-	t_method	pick
+	double		dis;
+
+	parse(&ps, argc, argv);
+	dis = disorder(&ps.a);
+	used = ps.method;
+	if (used == NONE || used == ADAPTIVE)
+		used = select_algo(dis);
+	if (used == SIMPLE)
+		sort_simple(&ps);
+	if (used == MEDIUM)
+		sort_simple(&ps);
+	if (used == COMPLEX)
+		sort_simple(&ps);
+	free(ps.a.values);
+	free(ps.b.values);
+	return (0);
 }
