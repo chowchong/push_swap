@@ -58,4 +58,4 @@ each stack, plus a temporary array during parsing.
 ## AI usage
 We used Claude to explain concepts (parsing, sliding window, radix
 sort, bit operations, Big O), to review and debug our code and test it, as a
-source of example code for parsing, the sorting algorithms and `--bench`。
+source of example code for parsing, the sorting algorithms and `--bench`.
