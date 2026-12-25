@@ -6,11 +6,20 @@
 /*   By: edtan <edtan@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 20:56:06 by edtan             #+#    #+#             */
-/*   Updated: 2026/12/25 20:56:07 by edtan            ###   ########.fr       */
+/*   Updated: 2026/12/25 20:59:51 by edtan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	push_back(t_ps *ps)
+{
+	while (ps->b.size > 0)
+	{
+		move_to_top(ps, &ps->b, (ps->b.size - 1));
+		do_op(ps, PA);
+	}
+}
 
 void	sort_medium(t_ps *ps)
 {
@@ -35,9 +44,5 @@ void	sort_medium(t_ps *ps)
 		else
 			do_op(ps, RA);
 	}
-	while (ps->b.size > 0)
-	{
-		move_to_top(ps, &ps->b, (ps->b.size - 1));
-		do_op(ps, PA);
-	}
+	push_back(ps);
 }
