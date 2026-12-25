@@ -2,6 +2,7 @@ NAME	= push_swap
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 SRCS	= operation.c\
+			push_swap_bench.c\
 			push_swap_option.c\
 			push_swap_output.c\
 			push_swap_parse.c\

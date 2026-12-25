@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static const char	*op_name(t_op op)
+const char	*op_name(t_op op)
 {
 	static const char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb",
 		"ra", "rb", "rr", "rra", "rrb", "rrr"};

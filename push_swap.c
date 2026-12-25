@@ -52,6 +52,8 @@ int	main(int argc, char **argv)
 		sort_medium(&ps);
 	if (used == COMPLEX)
 		sort_complex(&ps);
+	if (ps.bench)
+		print_bench(ps, dis, used);
 	free(ps.a.values);
 	free(ps.b.values);
 	return (0);
