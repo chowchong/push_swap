@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edtan <edtan@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/25 20:55:59 by edtan             #+#    #+#             */
+/*   Updated: 2026/12/25 20:56:01 by edtan            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static double	disorder(t_stack *a)
@@ -53,7 +65,7 @@ int	main(int argc, char **argv)
 	if (used == COMPLEX)
 		sort_complex(&ps);
 	if (ps.bench)
-		print_bench(ps, dis, used);
+		print_bench(&ps, dis, used);
 	free(ps.a.values);
 	free(ps.b.values);
 	return (0);
