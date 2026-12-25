@@ -54,7 +54,7 @@ void	to_ranks(t_ps *ps, int *number)
 
 void	ft_putstr(int fd, const char *text)
 {
-	int len;
+	int	len;
 
 	len = 0;
 	while (text[len])
