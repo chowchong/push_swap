@@ -6,7 +6,7 @@
 /*   By: edtan <edtan@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 22:48:13 by edtan             #+#    #+#             */
-/*   Updated: 2026/12/25 23:30:11 by edtan            ###   ########.fr       */
+/*   Updated: 2026/12/25 23:38:33 by edtan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,11 +73,11 @@ int	main(int argc, char **argv)
 {
 	t_ps	ps;
 
-	if (argc < 2)		// (A) 只有程序名，没有参数
+	if (argc < 2)
 		return (0);
-	parse(&ps, argc, argv);			// (B) 读参数
+	parse(&ps, argc, argv);
 	run_ops(&ps);
-	if (is_sorted(&ps.a) && ps.b.size == 0)	// (C) (D) 两个条件
+	if (is_sorted(&ps.a) && ps.b.size == 0)
 		ft_putstr(1, "OK\n");
 	else
 		ft_putstr(1, "KO\n");
