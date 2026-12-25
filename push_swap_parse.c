@@ -1,24 +1,24 @@
 #include "push_swap.h"
 
-static int read_nbr(char **text, int *error)
+static int	read_nbr(char **text, int *error)
 {
 	long	nbr;
 	int		sign;
 
 	nbr = 0;
 	sign = 1;
-	if(**text == '-' || **text == '+')
+	if (**text == '-' || **text == '+')
 	{
-			if(**text == '-')
-				sign = -1;
-			(*text)++;
+		if (**text == '-')
+			sign = -1;
+		(*text)++;
 	}
 	*error = (**text < '0' || **text > '9');
 	while (!*error && **text >= '0' && **text <= '9')
 	{
 		nbr = nbr * 10 + **text - '0';
 		(*text)++;
-		*error = (nbr *sign > INT_MAX ||nbr * sign < INT_MIN);
+		*error = (nbr * sign > INT_MAX || nbr * sign < INT_MIN);
 	}
 	if (**text && **text != ' ')
 		*error = 1;
@@ -38,6 +38,7 @@ static int	has_dup(int *number, int size, int val)
 	}
 	return (0);
 }
+
 static int	read_arg(t_ps *ps, char *text, int *number)
 {
 	int	found;

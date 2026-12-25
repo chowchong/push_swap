@@ -11,9 +11,9 @@ static void	swap(t_stack *stack)
 	stack->values[1] = tmp;
 }
 
-static void push(t_stack *from, t_stack *to)
+static void	push(t_stack *from, t_stack *to)
 {
-	int i;
+	int	i;
 	int	j;
 
 	if (from->size < 1)
@@ -23,19 +23,19 @@ static void push(t_stack *from, t_stack *to)
 	{
 		to->values[i] = to->values[i - 1];
 		i--;
-	}	
+	}
 	to->values[0] = from->values[0];
 	j = 0;
 	while (j < from->size - 1)
 	{
-		from->values[j] = from->values[j + 1]; 
+		from->values[j] = from->values[j + 1];
 		j++;
 	}
 	from->size--;
 	to->size++;
 }
 
-static void rotate(t_stack *stack)
+static void	rotate(t_stack *stack)
 {
 	int	tmp;
 	int	i;
